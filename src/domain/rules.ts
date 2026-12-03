@@ -1,3 +1,4 @@
+import type { Request } from "express";
 import { DomainError } from "./errors";
 import { ALLOWED_TYPES, MAX_SIZE, type Document, type UploadRequest, type User } from "../types";
 
