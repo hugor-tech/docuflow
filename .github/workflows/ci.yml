@@ -23,10 +23,11 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Architecture rules
+        run: npm run lint:architecture
+
       - name: Run tests
         run: npm test
-
-      # TODO C3 — ajouter une étape « Architecture rules » qui lance npm run lint:architecture
 
   # TODO C4 — un 2e job « docker » qui ne démarre que si « test » est vert (needs: test),
   # construit l'image, lance un conteneur et appelle http://localhost:3000/health
