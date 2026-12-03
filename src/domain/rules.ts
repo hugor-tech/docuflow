@@ -34,7 +34,7 @@ export function checkUploadPermission(user: User, request: UploadRequest): void 
 // Une seule définition de « qui peut lire quoi », utilisée partout (lecture ET recherche).
 export function canRead(user: User, doc: Document): boolean {
   if (doc.confidential) {
-    return true;
+    return user.role === "HR" || user.id === doc.concernedEmployee;
   }
-  return true;
+  return user.role !== "AUDITOR" && user.department === doc.department;
 }
