@@ -29,5 +29,22 @@ jobs:
       - name: Run tests
         run: npm test
 
-  # TODO C4 — un 2e job « docker » qui ne démarre que si « test » est vert (needs: test),
-  # construit l'image, lance un conteneur et appelle http://localhost:3000/health
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -t docuflow .
+
+      - name: Run the container
+        run: docker run -d --name docuflow -p 3000:3000 docuflow
+
+      - name: Smoke test
+        run: curl --fail --retry 10 --retry-delay 2 --retry-all-errors http://localhost:3000/health
+
+      - name: Show container logs if something failed
+        if: failure()
+        run: docker logs docuflow
